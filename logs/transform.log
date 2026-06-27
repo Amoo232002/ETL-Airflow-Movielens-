@@ -1,0 +1,6 @@
+2026-06-25 04:10:11,908 | INFO | === Transform job started ===
+2026-06-25 04:10:11,909 | INFO | Reading SQL script: C:\Users\marv\OneDrive\Desktop\EngineerPro\sql-queries\Clean_Staging.sql
+2026-06-25 04:10:11,910 | INFO | Connecting to database...
+2026-06-25 04:10:11,996 | INFO | Executing cleaning/transform SQL...
+2026-06-25 04:11:40,996 | INFO | Cleaning/transform SQL executed successfully.
+2026-06-25 04:11:40,998 | INFO | === Transform job finished successfully ===

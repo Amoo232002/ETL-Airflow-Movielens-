@@ -1,0 +1,6 @@
+2026-06-25 11:06:54,855 | INFO | === Model job started ===
+2026-06-25 11:06:54,855 | INFO | Reading SQL script: C:\Users\marv\OneDrive\Desktop\EngineerPro\sql-queries\Modeling_Presentation.sql
+2026-06-25 11:06:54,856 | INFO | Connecting to database...
+2026-06-25 11:06:54,900 | INFO | Executing dimensional modeling SQL...
+2026-06-25 11:32:55,350 | INFO | Dimensional modeling SQL executed successfully.
+2026-06-25 11:32:55,425 | INFO | === Model job finished successfully ===

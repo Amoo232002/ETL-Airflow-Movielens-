@@ -1,0 +1,13 @@
+2026-06-25 04:41:09,491 | INFO | === Quality check job started ===
+2026-06-25 04:41:09,543 | INFO | --- Running checks on staging.movies ---
+2026-06-25 04:41:09,577 | INFO | PASSED — movies table has rows: 87585
+2026-06-25 04:41:09,669 | INFO | PASSED — no null movie_id: 0
+2026-06-25 04:41:09,738 | INFO | PASSED — no duplicate movie_id: 0
+2026-06-25 04:41:09,738 | INFO | --- Running checks on staging.ratings ---
+2026-06-25 04:41:24,365 | INFO | PASSED — ratings table has rows: 32000204
+2026-06-25 04:41:26,670 | INFO | PASSED — no null user_id: 0
+2026-06-25 04:41:28,895 | INFO | PASSED — no null movie_id: 0
+2026-06-25 04:41:31,023 | INFO | PASSED — no null timestamp: 0
+2026-06-25 04:41:35,087 | INFO | PASSED — no future-dated timestamps: 0
+2026-06-25 04:41:40,274 | INFO | PASSED — all rated movie_ids exist in staging.movies (referential integrity): 0
+2026-06-25 04:41:40,274 | INFO | === All quality checks passed ===

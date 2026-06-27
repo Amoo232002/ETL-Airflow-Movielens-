@@ -1,0 +1,10 @@
+2026-06-25 12:17:35,415 | INFO | === Analytics job started ===
+2026-06-25 12:17:35,949 | INFO | Running query: top_10_movies_by_avg_rating
+2026-06-25 12:19:38,873 | INFO | Saved 10 rows to C:\Users\marv\OneDrive\Desktop\EngineerPro\data\top_10_movies_by_avg_rating.csv
+2026-06-25 12:19:38,875 | INFO | Running query: least_10_movies_by_avg_rating
+2026-06-25 12:21:15,057 | INFO | Saved 10 rows to C:\Users\marv\OneDrive\Desktop\EngineerPro\data\least_10_movies_by_avg_rating.csv
+2026-06-25 12:21:15,058 | INFO | Running query: top_5_genres_by_number_of_ratings
+2026-06-25 12:22:43,485 | INFO | Saved 5 rows to C:\Users\marv\OneDrive\Desktop\EngineerPro\data\top_5_genres_by_number_of_ratings.csv
+2026-06-25 12:22:43,492 | INFO | Running query: least_5_genres_by_number_of_ratings
+2026-06-25 12:24:28,981 | INFO | Saved 5 rows to C:\Users\marv\OneDrive\Desktop\EngineerPro\data\least_5_genres_by_number_of_ratings.csv
+2026-06-25 12:24:28,983 | INFO | === Analytics job finished successfully ===

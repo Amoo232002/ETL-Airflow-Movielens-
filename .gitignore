@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+data/ml-32m.zip
+data/ml-32m/checksums.txt
+data/ml-32m/README.txt
+data/ml-32m/links.csv
+data/ml-32m/tags.csv
+data/ml-32m/ratings.csv
+logs/dag_processor/
+logs/dag_id=movielens_pipeline/
