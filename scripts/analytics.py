@@ -16,7 +16,7 @@ os.makedirs(LOG_DIR, exist_ok=True)
 # ---------- DATABASE CONNECTION ----------
 DB_USER = "postgres"
 DB_PASSWORD = "Opebomas1234"
-DB_HOST = "localhost"
+DB_HOST = "host.docker.internal"
 DB_PORT = "5432"
 DB_NAME = "engineerpro"
 

@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from sqlalchemy import create_engine
 
 from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
 
 # Add scripts folder to Python path so imports work inside the container
 sys.path.insert(0, "/opt/airflow/scripts")
@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 # ---------- CONNECTION CONFIG ----------
 DB_USER = "postgres"
 DB_PASSWORD = "Opebomas1234"
-DB_HOST = "localhost"
+DB_HOST = "host.docker.internal"
 DB_PORT = "5432"
 DB_NAME = "engineerpro"
 CONNECTION_STRING = f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"

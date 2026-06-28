@@ -54,7 +54,6 @@ USING staging.movies b
 WHERE a.ctid < b.ctid
   AND a.movie_id = b.movie_id;
 
-
 -- ============================================
 -- STAGING.RATINGS
 -- ============================================
@@ -98,23 +97,27 @@ BEGIN
     END IF;
 END $$;
 
--- Add timestamp column if it does not exist yet.
-ALTER TABLE staging.ratings ADD COLUMN IF NOT EXISTS timestamp TIMESTAMP;
-
--- Populate timestamp from raw unix epoch column only if the raw column still exists.
+-- Convert Unix epoch timestamp to proper TIMESTAMP.
+-- Strategy: rename raw text column, add proper typed column, populate, drop raw.
+-- This avoids the naming conflict where ADD COLUMN IF NOT EXISTS creates an empty
+-- TIMESTAMP column before the conversion logic runs, causing all values to be NULL.
 DO $$
 BEGIN
+    -- Only run if the raw unix timestamp column still exists as TEXT
     IF EXISTS (
         SELECT 1 FROM information_schema.columns
         WHERE table_schema = 'staging' AND table_name = 'ratings'
         AND column_name = 'timestamp' AND data_type = 'text'
     ) THEN
-        UPDATE staging.ratings
-        SET timestamp = TO_TIMESTAMP(timestamp::BIGINT)
-        WHERE timestamp IS NULL;
-
-        ALTER TABLE staging.ratings DROP COLUMN timestamp;
+        -- Step 1: rename raw column to a temp name to free up 'timestamp'
+        ALTER TABLE staging.ratings RENAME COLUMN "timestamp" TO unix_ts_raw;
+        -- Step 2: add the properly typed column
         ALTER TABLE staging.ratings ADD COLUMN timestamp TIMESTAMP;
+        -- Step 3: convert and populate
+        UPDATE staging.ratings
+        SET timestamp = TO_TIMESTAMP(unix_ts_raw::BIGINT);
+        -- Step 4: drop the raw column now that conversion is done
+        ALTER TABLE staging.ratings DROP COLUMN unix_ts_raw;
     END IF;
 END $$;
 
